@@ -3,6 +3,8 @@ name: Selenium Cucumber Tests pipeline
 
 # 1) WHEN the workflow runs
 on:
+  schedule:
+    - cron: '51 7 * * *'
   push:
     branches: [ main, githubAction ]   # every push to these branches
   pull_request:
