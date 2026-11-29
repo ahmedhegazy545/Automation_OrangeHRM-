@@ -27,7 +27,7 @@ public class LoginTestCase extends BaseTest {
     @Test
     public void testPasswordInvalid() {
         loginPage.addUsername("Admin");
-        loginPage.addPassword("admin1");
+        loginPage.addPassword("admin111");
         loginPage.ClickButton();
         assertTrue( loginPage.InvalidErrorPassword(),"Error Password");
     }
