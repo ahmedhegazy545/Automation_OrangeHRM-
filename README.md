@@ -1,6 +1,8 @@
 # OrangeHRM Test Automation
 
-[![Selenium Cucumber Tests](https://github.com/ahmedhegazy545/Automation_OrangeHRM-/actions/workflows/selenium-tests.yml/badge.svg?branch=main)](https://github.com/ahmedhegazy545/Automation_OrangeHRM-/actions/workflows/selenium-tests.yml)
+[![Selenium Cucumber Tests](https://github.com/ahmedhegazy545/orangehrm-selenium-cucumber/actions/workflows/selenium-tests.yml/badge.svg?branch=main)](https://github.com/ahmedhegazy545/orangehrm-selenium-cucumber/actions/workflows/selenium-tests.yml)
+
+**[View the latest test report](https://ahmedhegazy545.github.io/orangehrm-selenium-cucumber/)**
 
 UI test automation for the [OrangeHRM demo site](https://opensource-demo.orangehrmlive.com/), built with Selenium WebDriver, Java, Cucumber and TestNG. The Cucumber tests run every day on GitHub Actions.
 
@@ -88,8 +90,8 @@ The `tests` package holds 7 more login and admin checks written in plain TestNG.
 ### Run the tests
 
 ```bash
-git clone https://github.com/ahmedhegazy545/Automation_OrangeHRM-.git
-cd Automation_OrangeHRM-
+git clone https://github.com/ahmedhegazy545/orangehrm-selenium-cucumber.git
+cd orangehrm-selenium-cucumber
 mvn test -Dtest=TestRunner
 ```
 
@@ -123,7 +125,9 @@ Defaults are in `src/main/resources/config.properties`. Override them with `-D`:
 | Main run | `target/cucumber-report.html` |
 | Re-run of failed scenarios | `target/cucumber-report-rerun.html` |
 
-On GitHub, open a run in the [Actions tab](https://github.com/ahmedhegazy545/Automation_OrangeHRM-/actions) and download the `cucumber-report` artifact. Reports are kept for 14 days.
+The report of the latest run on `main` is published at [GitHub Pages](https://ahmedhegazy545.github.io/orangehrm-selenium-cucumber/).
+
+On GitHub, open a run in the [Actions tab](https://github.com/ahmedhegazy545/orangehrm-selenium-cucumber/actions) and download the `cucumber-report` artifact. Reports are kept for 14 days.
 
 ## Continuous integration
 

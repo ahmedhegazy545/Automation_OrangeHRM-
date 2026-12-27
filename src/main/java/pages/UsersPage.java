@@ -1,9 +1,12 @@
 package pages;
 
+import config.Config;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 
@@ -31,9 +34,12 @@ public class UsersPage extends BasePage {
         click(SEARCH_BUTTON);
     }
 
-    // Waits until the filtered table has replaced the full one
+    // Waits until the filtered table has replaced the full one.
+    // Rows can disappear while they are being read, so a stale row means "read again".
     public boolean showsOnly(String username) {
-        return wait.until(d -> {
+        return new WebDriverWait(driver, Config.timeout())
+                .ignoring(StaleElementReferenceException.class)
+                .until(d -> {
             List<String> names = d.findElements(USERNAME_CELLS).stream().map(WebElement::getText).toList();
             return !names.isEmpty() && names.stream().allMatch(username::equals);
         });
