@@ -1,0 +1,60 @@
+# Name shown in the GitHub "Actions" tab
+name: Selenium Cucumber Tests
+
+on:
+  schedule:
+    - cron: '51 7 * * *'               # every day at 07:51 UTC
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:                   # "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+# A newer push cancels the older run of the same branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ui-tests:
+    name: Run UI tests
+    runs-on: ubuntu-latest             # Google Chrome is pre-installed
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # GitHub sets CI=true, so the browser runs headless
+      - name: Run Cucumber tests
+        id: tests
+        continue-on-error: true
+        run: mvn -B test -Dtest=TestRunner
+
+      # The demo site is public and sometimes slow, so failed scenarios get one more try.
+      # A real bug fails again here, and that fails the job.
+      - name: Re-run failed scenarios
+        if: steps.tests.outcome == 'failure'
+        run: |
+          echo "::warning::Some scenarios failed on the first try and are being re-run"
+          mvn -B test -Dtest=FailedRunner
+
+      - name: Upload Cucumber reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: |
+            target/cucumber-report*.html
+            target/surefire-reports/
+          retention-days: 14
