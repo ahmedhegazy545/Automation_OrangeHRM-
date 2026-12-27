@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>Auto_Test</artifactId>
+    <groupId>io.github.ahmedhegazy545</groupId>
+    <artifactId>orangehrm-automation</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -24,7 +24,7 @@
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.54.0</version>
+            <version>4.55.0</version>
         </dependency>
 
         <!-- Cucumber: write steps in Java, run them with TestNG -->

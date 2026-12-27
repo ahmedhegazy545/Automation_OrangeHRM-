@@ -1,51 +1,67 @@
 package stepdefinitions;
 
-import Pages.DashBoardPage;
-import Pages.LoginPage;
+import config.Config;
 import hooks.Hooks;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.WebDriver;
+import pages.DashboardPage;
+import pages.LoginPage;
 
+import java.util.List;
+
+import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
 public class LoginSteps {
 
-    private LoginPage loginPage;
-    private DashBoardPage dashBoard;
+    private final LoginPage loginPage = new LoginPage(Hooks.getDriver());
+    private final DashboardPage dashboardPage = new DashboardPage(Hooks.getDriver());
 
     @Given("I am on the login page")
     public void iAmOnTheLoginPage() {
-        WebDriver driver = Hooks.getDriver();
-        driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
-        loginPage = new LoginPage(driver);
+        loginPage.open();
     }
 
-    @When("I enter valid username {string} and password {string}")
-    public void iEnterValidUsernameAndPassword(String username, String password) {
-        loginPage.addUsername(username);
-        loginPage.addPassword(password);
+    @Given("I am logged in as an administrator")
+    public void iAmLoggedInAsAnAdministrator() {
+        loginPage.open().loginAs(Config.adminUsername(), Config.adminPassword());
+        assertEquals(dashboardPage.header(), "Dashboard");
     }
 
-    @When("I click the login button")
-    public void iClickTheLoginButton() {
-        dashBoard = loginPage.ClickButton();
+    @When("I log in with username {string} and password {string}")
+    public void iLogInWith(String username, String password) {
+        loginPage.loginAs(username, password);
     }
 
-    @Then("I should be redirected to the dashboard page {string}")
-    public void iShouldBeRedirectedToTheDashboardPage(String message) {
-        assertTrue(dashBoard.DashBoardTextIsDisplayed(), message);
+    @When("I log out")
+    public void iLogOut() {
+        dashboardPage.logout();
     }
 
-    @When("I enter valid username {string} and Invalid password {string}")
-    public void iEnterValidUsernameAndInvalidPassword(String username, String password) {
-        loginPage.addUsername(username);
-        loginPage.addPassword(password);
+    @When("I open the dashboard without logging in")
+    public void iOpenTheDashboardWithoutLoggingIn() {
+        dashboardPage.open();
     }
 
-    @Then("I should be displayed error message {string}")
-    public void iShouldBeDisplayedErrorMessage(String message) {
-        assertTrue(loginPage.InvalidErrorPassword(), message);
+    @Then("the {string} page is displayed")
+    public void thePageIsDisplayed(String header) {
+        assertEquals(dashboardPage.header(), header);
+    }
+
+    @Then("the login page is displayed")
+    public void theLoginPageIsDisplayed() {
+        assertTrue(loginPage.isDisplayed());
+    }
+
+    @Then("I see the login error {string}")
+    public void iSeeTheLoginError(String message) {
+        assertEquals(loginPage.alertMessage(), message);
+    }
+
+    // Accepts one field or a comma-separated list: "Username, Password"
+    @Then("these fields are marked as required: {string}")
+    public void theseFieldsAreMarkedAsRequired(String fields) {
+        assertEquals(loginPage.requiredFields(), List.of(fields.split(",\\s*")));
     }
 }
